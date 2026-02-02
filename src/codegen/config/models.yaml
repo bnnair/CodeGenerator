@@ -1,0 +1,86 @@
+# AI Model Configuration
+models:
+  openai:
+    class_path: "codegen.ai_models.openai_provider.OpenAIModel"
+    required_params: ["api_key_string", "model_name", "base_url"]
+    optional_params: []
+    default_params:
+      temperature: 0.7
+      max_tokens: 1000
+      timeout: 30
+  
+  deepseek:
+    class_path: "codegen.ai_models.deepseek_provider.DeepSeekModel"
+    required_params: ["api_key_string", "model_name", "base_url"]
+    optional_params: []
+    default_params:
+
+  
+  perplexity:
+    class_path: "codegen.ai_models.perplexity_provider.PerplexityModel"
+    required_params: ["api_key_string", "model_name", "base_url"]
+    optional_params: ["temperature", "max_tokens"]
+  
+  huggingface:
+    class_path: "codegen.ai_models.huggingface_provider.HuggingFaceModel"
+    required_params: ["model_name"]
+    optional_params: []
+    default_params:
+
+  mistral:
+    class_path: "codegen.ai_models.mistral_provider.MistralModel"
+    required_params: ["api_key_string", "model_name", "base_url"]
+    optional_params: []
+    default_params:
+
+  nex-agi:
+    class_path: "codegen.ai_models.nexagi_provider.NexAgiModel"
+    required_params: ["api_key_string", "model_name", "base_url"]
+    optional_params: []
+    default_params:
+
+  groq:
+    class_path: "codegen.ai_models.groq_provider.GroqModel"
+    required_params: ["api_key_string", "model_name", "base_url"]
+    optional_params: []
+    default_params:
+
+
+
+# Model provider configurations
+providers:
+  - name: 'openai'
+    provider_name: 'default'
+    model_name: 'gpt-4.1' #, 'gpt-3.5-turbo']
+    api_key_string: ${OPENAI_API_KEY}  ### this key is in the env
+    base_url: ""
+  - name: 'deepseek'
+    provider_name: 'openrouter'
+    model_name:  'deepseek/deepseek-r1-0528:free'
+    api_key_string: ${DEEPSEEK_API_KEY_1}
+    base_url: "https://openrouter.ai/api/v1"
+  - name: 'perplexity'
+    provider_name: 'perplexity'
+    model_name: 'sonar-reasoning'  
+    api_key_string: ${PERPLEXITY_API_KEY}
+    base_url: "https://api.perplexity.ai"
+  - name: 'huggingface'
+    provider_name: 'huggingface'
+    model_name:  'deepseek-ai/deepseek-coder-6.7b-instruct'  # Example model, replace with your desired model
+    api_key_string: ''  # No API key needed for local models
+    base_url: ""
+  - name: 'nex-agi'
+    provider_name: 'openrouter'
+    model_name: 'tngtech/deepseek-r1t2-chimera:free'
+    api_key_string: ${DEEPSEEK_API_KEY_1}  # No API key needed for local models
+    base_url: "https://openrouter.ai/api/v1"
+  - name: 'mistral'
+    provider_name: 'openrouter'
+    model_name: 'mistralai/devstral-2512:free'
+    api_key_string: ${DEEPSEEK_API_KEY_1}  # No API key needed for local models
+    base_url: "https://openrouter.ai/api/v1"
+  - name: 'groq'
+    provider_name: 'groq'
+    model_name: 'openai/llama-3.3-70b-versatile'
+    api_key_string: ${GROQ_API_KEY}  # No API key needed for local models
+    base_url: "https://api.groq.com/openai/v1"
